@@ -1,0 +1,54 @@
+name: CSV or replay problem · 表格比较问题
+description: Report an unexpected match, count, import or replay result using a tiny invented example. 用虚构小表复现。
+body:
+  - type: markdown
+    attributes:
+      value: |-
+        **Public issue · 公开反馈**
+
+        Keep real sheets, IDs, headers, rule files and detailed exports private. A structural case can still expose matching patterns. 请勿粘贴真实表格、编号或明细，复现文件仍含匹配关系。
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it happen? · 出现在哪个功能
+      options:
+        - Inventory · 库存示例
+        - Orders · 订单示例
+        - Invented tables · 虚构表格
+        - Structural case · 结构复现
+        - CLI or build · 命令行或构建
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Environment · 运行环境
+      placeholder: Browser or Node version, OS and release or commit if known
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce · 复现步骤
+      description: Include the delimiter, key columns, ignores and trim option. For a parse problem, use two tiny invented
+        tables. 请注明分隔符、主键、忽略列和空白选项。
+      placeholder: |-
+        1. Open Examples → Orders.
+        2. Set order_id and line as the key.
+        3. Apply the rules.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed · 预期和实际结果
+      description: Which records, columns or totals should differ? 请说明预期与实际的记录位置或汇总。
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before posting · 发布前检查
+      options:
+        - label: I used invented data and checked that no private table contents or key relationships are included. 我已确认样例和匹配关系可以公开。
+          required: true
