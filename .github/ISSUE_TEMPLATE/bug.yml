@@ -1,4 +1,4 @@
-name: CSV or replay problem · 表格比较问题
+name: Spreadsheet or replay problem · 表格比较问题
 description: Report an unexpected match, count, import or replay result using a tiny invented example. 用虚构小表复现。
 body:
   - type: markdown
@@ -14,6 +14,7 @@ body:
       options:
         - Inventory · 库存示例
         - Orders · 订单示例
+        - Excel import · Excel 工作表导入
         - Invented tables · 虚构表格
         - Structural case · 结构复现
         - CLI or build · 命令行或构建
