@@ -4,6 +4,8 @@
 
 [单文件命令行](#单文件命令行) · [试算两场预约](https://damienharry.github.io/DamienHarry/projects/rowtrail/#merge-zh) · [下载三张工作表](./examples/merge/studio.xlsx) · [合并指南](./docs/merge.zh-CN.md) · [English](./README.md)
 
+**下载 v0.1.0**　[rowtrail.cjs](https://github.com/DamienHarry/rowtrail/releases/download/v0.1.0/rowtrail.cjs) · [离线网页版](https://github.com/DamienHarry/rowtrail/releases/download/v0.1.0/rowtrail.html) · [发行说明与 SHA-256](https://github.com/DamienHarry/rowtrail/releases/tag/v0.1.0)
+
 [![给 B2 留下 14 点只需暂缓两项，改给 B4 则需暂缓三项。](docs/merge-zh-CN.png)](https://damienharry.github.io/DamienHarry/projects/rowtrail/#merge-zh)
 
 点第 **5** 项的「试算」。保留 B4 的调时，B3 就能用腾出来的 12 点。B2 必须留在 10 点，于是 B1 只能留在 9 点，B5 也挪不过来。**暂缓数从 2 变成 3**，课程名和负责人的两处改动仍能保留。
@@ -18,7 +20,9 @@ node merge.cjs examples/merge/base.csv examples/merge/left.csv examples/merge/ri
 
 ## 单文件命令行
 
-需要 Node.js 22 或 24。示例的三份排班表已内置，无需安装依赖或准备文件。
+用 Node.js 22 或 24 运行发行页的 [rowtrail.cjs](https://github.com/DamienHarry/rowtrail/releases/download/v0.1.0/rowtrail.cjs)。核对 [SHA-256](https://github.com/DamienHarry/rowtrail/releases/tag/v0.1.0) 后，在下载目录打开终端。源码树中的同名脚本依赖同一仓库的其他文件，需完整检出。
+
+示例的三份排班表已内置，无需安装依赖或准备文件。
 
 ```sh
 node rowtrail.cjs --merge --example --probe 5
@@ -26,7 +30,7 @@ node rowtrail.cjs --merge --example --probe 5
 
 观察 `before.held` 和 `after.held`，给 B4 留下场地，最少要暂缓的改动从 2 项变成 3 项。改用 `--keep 5` 就能确认这一选择，改用 `--keep 2 --keep 5` 可以看到为什么无法同时满足。示例只打印结果，不写入文件。
 
-把 [BuildSlip 的命令行版](https://github.com/DamienHarry/buildslip#check-a-piped-report) 放在同一目录，即可将数值证明直接交给构建检查。
+把 [buildslip.cjs](https://github.com/DamienHarry/buildslip/releases/download/v0.1.0/buildslip.cjs) 放在同一目录，即可将数值证明直接交给构建检查。
 
 ```sh
 node rowtrail.cjs --merge --example --format proof | node buildslip.cjs --stdin --max-held 2 --check --zh

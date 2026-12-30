@@ -4,6 +4,8 @@
 
 [Single-file CLI](#try-the-merge-in-one-file) · [Try the double booking](https://damienharry.github.io/DamienHarry/projects/rowtrail/#merge) · [Download the workbook](./examples/merge/studio.xlsx) · [Merge guide](./docs/merge.md) · [中文说明](./README.zh-CN.md)
 
+**Download v0.1.0**　[rowtrail.cjs](https://github.com/DamienHarry/rowtrail/releases/download/v0.1.0/rowtrail.cjs) · [Offline HTML](https://github.com/DamienHarry/rowtrail/releases/download/v0.1.0/rowtrail.html) · [Release notes and SHA-256](https://github.com/DamienHarry/rowtrail/releases/tag/v0.1.0)
+
 [![Two revisions want Pine at 14:00. Keeping B2 holds two edits. Keeping B4 holds three.](./docs/merge-en.png)](https://damienharry.github.io/DamienHarry/projects/rowtrail/#merge)
 
 **Give B4 the room.** Choose **What if?** on edit **#5**. B4 can take 14:00 and free 12:00 for B3. Now B2 must stay at 10:00, so B1 stays at 09:00 and B5 cannot move there. Two other edits to the program and lead survive either choice.
@@ -18,7 +20,9 @@ The browser and Node CLI solve the same assignment locally. Review the held edit
 
 ## Try the merge in one file
 
-Run this with Node.js 22 or 24. The three example schedules are included in the CLI. No spreadsheet, package install or account is needed.
+Download the bundled [rowtrail.cjs](https://github.com/DamienHarry/rowtrail/releases/download/v0.1.0/rowtrail.cjs) for Node.js 22 or 24. Check the [SHA-256 digest](https://github.com/DamienHarry/rowtrail/releases/tag/v0.1.0), then open a terminal in the download folder. The script with the same name in the source tree needs the rest of the checkout.
+
+The three example schedules are included in the CLI. No spreadsheet, package install or account is needed.
 
 ```sh
 node rowtrail.cjs --merge --example --probe 5
@@ -26,7 +30,7 @@ node rowtrail.cjs --merge --example --probe 5
 
 Read `before.held` (2) and `after.held` (3). The extra hold is the cost of giving B4 the room. Run with `--keep 5` to make that choice, or with `--keep 2 --keep 5` to see why both cannot take the same slot. The exercise prints results without writing any files.
 
-With the [BuildSlip CLI](https://github.com/DamienHarry/buildslip#check-a-piped-report) in the same directory you can send the numerical proof straight into a build check.
+With [buildslip.cjs](https://github.com/DamienHarry/buildslip/releases/download/v0.1.0/buildslip.cjs) in the same directory you can send the numerical proof straight into a build check.
 
 ```sh
 node rowtrail.cjs --merge --example --format proof | node buildslip.cjs --stdin --max-held 2 --check
