@@ -19,3 +19,4 @@ jobs:
           package-manager-cache: false
       - run: node build.cjs --check
       - run: node --test *.test.cjs
+      - run: python3 -B checks/test_proof.py

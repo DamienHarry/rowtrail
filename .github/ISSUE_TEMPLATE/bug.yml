@@ -15,6 +15,8 @@ body:
         - Inventory · 库存示例
         - Orders · 订单示例
         - Excel import · Excel 工作表导入
+        - Three-way merge or decisions · 三方合并或指定项
+        - Export or proof · 导出或数值证明
         - Invented tables · 虚构表格
         - Structural case · 结构复现
         - CLI or build · 命令行或构建
